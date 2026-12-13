@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Peloton: test",
+      "type": "shell",
+      "command": "./gradlew -q test",
+      "windows": { "command": ".\\gradlew.bat -q test" },
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Peloton: run",
+      "type": "shell",
+      "command": "./gradlew -q run --args=\"${input:args}\"",
+      "windows": { "command": ".\\gradlew.bat -q run --args=\"${input:args}\"" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "args",
+      "type": "promptString",
+      "description": "Peloton command, for example: stage 4",
+      "default": "stage 4"
+    }
+  ]
+}

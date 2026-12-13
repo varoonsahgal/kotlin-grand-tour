@@ -1,0 +1,74 @@
+# Kotlin Island Grand Tour 2026 · official start list
+bib,name,team,nation,born
+1,Mats Halvorsen,Coroutine Cycling,NOR,1999
+2,Pieter Damsma,Coroutine Cycling,NED,1996
+3,Elio Ferraretto,Coroutine Cycling,ITA,1997
+4,Sam Whitcombe,Coroutine Cycling,GBR,1995
+5,Joaquín Bellido,Coroutine Cycling,ESP,2000
+6,Arnaud Lepetit,Coroutine Cycling,FRA,1994
+11,Ruben Castaño,Lambda Velo,ESP,1998
+12,Teo Marangoni,Lambda Velo,ITA,1999
+13,Kai Lindqvist,Lambda Velo,SWE,1997
+14,Bram Hoefnagels,Lambda Velo,BEL,1996
+15,Oskar Wiśniak,Lambda Velo,POL,2001
+16,Dylan Mercer,Lambda Velo,AUS,1995
+21,Florian Aubrac,Null Safety Pro,FRA,1997
+22,Niels Ottesen,Null Safety Pro,DEN,1998
+23,Marco Pellizzi,Null Safety Pro,ITA,1996
+24,Yuto Arakawa,Null Safety Pro,JPN,2000
+25,Grégoire Masson,Null Safety Pro,,1995
+26,Liam Fennessy,Null Safety Pro,IRL,1999
+31,Andrés Quintanar,Sealed Class Racing,COL,1998
+32,Jan Vrbka,Sealed Class Racing,CZE,1996
+33,Ewan Strachan,Sealed Class Racing,GBR,1997
+34,Matej Kovačič,Sealed Class Racing,SLO,1999
+35,Hugo Ribeiro,Sealed Class Racing,POR,1995
+36,Felix Brandauer,Sealed Class Racing,AUT,2000
+41,Iñigo Sarasola,Smart Cast CC,ESP,1997
+42,Tobias Rieder,Smart Cast CC,SUI,1996
+43,Cian Doherty,Smart Cast CC,IRL,1998
+44,Wout Verstraeten,Smart Cast CC,BEL,1995
+45,Emil Sandvik,Smart Cast CC,NOR,2002
+46,Paolo Rinaldi,Smart Cast CC,ITA,1994
+51,Jesse Halloran,Elvis Express,USA,1997
+52,Dario Mancuso,Elvis Express,ITA,1998
+53,Thijs van Leeuwen,Elvis Express,NED,1996
+54,Brayan Ocampo,Elvis Express,ECU,2001
+55,Rémi Castagne,Elvis Express,FRA,1999
+56,Aaron Whitfield,Elvis Express,NZL,1995
+61,Jonas Vermeulen,Extension Velo,BEL,2004
+62,Lucas Ferrand,Extension Velo,FRA,1997
+63,Mikkel Juhl,Extension Velo,DEN,1999
+64,Santiago Ibarra,Extension Velo,MEX,2000
+65,Olly Prescott,Extension Velo,GBR,1996
+66,Henrik Aas,Extension Velo,NOR,1998
+71,Nico Baumgartner,Data Class Racing,GER,1996
+72,Rafael Cordeiro,Data Class Racing,POR,1998
+73,Ward Claeys,Data Class Racing,BEL,1997
+74,Ignas Petrauskas,Data Class Racing,LTU,2002
+75,Alessio Gatti,Data Class Racing,ITA,1995
+76,Tom Ashdown,Data Class Racing,,1999
+81,Kaspar Ilves,Companion Pro Team,EST,1997
+82,Mathis Garnier,Companion Pro Team,FRA,2003
+83,Diego Altuna,Companion Pro Team,ESP,1996
+84,Ben Rowntree,Companion Pro Team,CAN,1998
+85,Sindre Myhre,Companion Pro Team,NOR,1999
+86,Luca Vianello,Companion Pro Team,ITA,1994
+91,Lars Brekke,Inline Squadra,NOR,1995
+92,Filippo Rossato,Inline Squadra,ITA,1998
+93,Adrien Carrel,Inline Squadra,SUI,1997
+94,Kenji Moriyama,Inline Squadra,JPN,1999
+95,Pablo Etxeberria,Inline Squadra,ESP,2001
+96,Joost Ruiters,Inline Squadra,NED,1996
+101,Yohannes Tesfay,Flow Motion,ERI,1998
+102,Maxime Delorme,Flow Motion,FRA,1997
+103,Callum Brady,Flow Motion,AUS,2002
+104,Viktor Hrubý,Flow Motion,CZE,1996
+105,Anders Kjeldsen,Flow Motion,DEN,1999
+106,Sergio Bastida,Flow Motion,ESP,1995
+111,Ethan Kowalczyk,Suspend Racing,USA,2000
+112,Gianni Lodolo,Suspend Racing,ITA,1997
+113,Rasmus Holm,Suspend Racing,DEN,1998
+114,Timo Kallio,Suspend Racing,FIN,1996
+115,Quentin Royer,Suspend Racing,FRA,2003
+116,Jakob Strand,Suspend Racing,SWE,1994

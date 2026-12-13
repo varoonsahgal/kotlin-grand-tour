@@ -1,0 +1,8 @@
+number,type,start,finish,km
+1,TIME_TRIAL,Kotlin Harbour,Kotlin Harbour,8.4
+2,FLAT,Kotlin Harbour,Lighthouse Point,182.5
+3,HILLY,Lighthouse Point,Granite Ridge,164.0
+4,MOUNTAIN,Granite Ridge,Mount Bytecode,151.2
+5,FLAT,Bytecode Valley,Port Gradle,196.8
+6,MOUNTAIN,Port Gradle,Coroutine Pass,178.3
+7,FLAT,Kotlin City,Kotlin City,115.0

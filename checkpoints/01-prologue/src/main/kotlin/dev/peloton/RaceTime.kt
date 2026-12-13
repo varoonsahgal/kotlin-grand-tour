@@ -1,0 +1,29 @@
+package dev.peloton
+
+/** Formats a race time given in seconds as h:mm:ss, for example 15332 → "4:15:32". */
+fun formatTime(totalSeconds: Int): String {
+    val hours = totalSeconds / 3600
+    val minutes = totalSeconds % 3600 / 60
+    val seconds = totalSeconds % 60
+    return "$hours:${twoDigits(minutes)}:${twoDigits(seconds)}"
+}
+
+/** Parses an "h:mm:ss" race time back to seconds, for example "4:15:32" → 15332. */
+fun parseTime(text: String): Int {
+    val parts = text.trim().split(":")
+    require(parts.size == 3) { "Expected h:mm:ss but got '$text'" }
+    val (hours, minutes, seconds) = parts.map { it.toInt() }
+    return hours * 3600 + minutes * 60 + seconds
+}
+
+/** A gap behind the stage winner: 0 → "s.t." (same time), 8 → "+0:08", 3723 → "+1:02:03". */
+fun formatGap(gapSeconds: Int): String = when {
+    gapSeconds == 0 -> "s.t."
+    gapSeconds < 3600 -> "+${gapSeconds / 60}:${twoDigits(gapSeconds % 60)}"
+    else -> "+${formatTime(gapSeconds)}"
+}
+
+/** Average speed in km/h for a distance in km ridden in the given number of seconds. */
+fun averageSpeed(km: Double, seconds: Int): Double = km / (seconds / 3600.0)
+
+private fun twoDigits(n: Int): String = n.toString().padStart(2, '0')

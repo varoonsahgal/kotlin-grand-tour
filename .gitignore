@@ -1,0 +1,19 @@
+# Gradle / Kotlin
+build/
+.gradle/
+.kotlin/
+out/
+*.class
+hs_err_pid*
+local.properties
+
+# IDEs
+.idea/
+*.iml
+
+# Site
+site/node_modules/
+site/dist/
+
+# macOS
+.DS_Store

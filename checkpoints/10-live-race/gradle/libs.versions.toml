@@ -1,0 +1,14 @@
+# One place for every version in the build. Gradle turns each entry into a typed accessor:
+# [plugins] kotlin-jvm becomes libs.plugins.kotlin.jvm in build.gradle.kts.
+[versions]
+kotlin = "2.5.0"
+jspecify = "1.0.0"
+coroutines = "1.11.0"
+
+[libraries]
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }

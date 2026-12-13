@@ -1,0 +1,7 @@
+{
+  "files.exclude": {
+    "**/build": true,
+    "**/.gradle": true,
+    "**/.kotlin": true
+  }
+}
