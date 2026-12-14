@@ -162,7 +162,7 @@ test('a perfect score on a stage quiz shows a celebration', async () => {
   for (const btn of await page.$$('.quiz-opt[data-correct="true"]')) await btn.click();
   await page.waitForSelector('.toast.is-on');
   assert.match(await page.$eval('.toast', (t) => t.textContent), /Perfect stage!/);
-  assert.match(await page.$eval('.quiz-score', (s) => s.textContent), /Perfect stage!/);
+  assert.match(await page.$eval('.quiz:not(.quiz-quick) .quiz-score', (s) => s.textContent), /Perfect stage!/);
   assert.ok(await page.$('.shower'), 'confetti shower');
   await page.close();
 });
