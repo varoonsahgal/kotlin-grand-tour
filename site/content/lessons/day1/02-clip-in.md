@@ -444,8 +444,8 @@ $ ./gradlew -q test
 > A `private` top-level function is visible only in its own file. `formatTime` and `formatGap` use it; nothing else needs to.
 
 ? `formatGap(3_723)` returns `"+1:02:03"`. Which branch of the `when` produced it?
-- `gapSeconds < 3600`, because 3,723 seconds is just over an hour
 + `else`, which puts a `+` in front of `formatTime(gapSeconds)`
+- `gapSeconds < 3600`, because 3,723 seconds is just over an hour
 - `gapSeconds == 0`, because the test passes
 > 3,723 isn't 0 and isn't under 3,600, so the first two conditions are false and the `else` branch runs, reusing `formatTime` to show the hours.
 ```

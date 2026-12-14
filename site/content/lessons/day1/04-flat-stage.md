@@ -486,8 +486,8 @@ Usage: stage <number>
 > An empty string looks like a real value, so code would print it or compare it without thinking. `String?` makes the compiler ask "what if it's missing?" at every use, which is why the table shows `—`.
 
 ? `printStage` uses `requireNotNull(results.first().time)` but `resultLine` uses `?:` for a missing time. Why the difference?
-- `requireNotNull` only works on the first element of a list
 + A winner without a time means the data is broken, while a DNF rider without a time is normal and gets a placeholder
+- `requireNotNull` only works on the first element of a list
 - `resultLine` can't throw exceptions because it returns a `String`
 > Missing values that are a normal part of the race get a fallback with `?:`. A value that must be there (the stage winner's time) gets `requireNotNull` with a message, so broken data fails loudly.
 

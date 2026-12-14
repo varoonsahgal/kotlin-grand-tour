@@ -223,8 +223,8 @@ The `data object`s in `Outcome` are objects too, with a readable `toString`: `Di
 
 ```quiz
 ? Positional destructuring `val (bib, kom) = result` compiles, but `kom` holds the `outcome`. Why?
-- `kom` is a reserved word in destructuring
 + Positional destructuring calls `component1()`, `component2()` in constructor order and ignores your variable names
+- `kom` is a reserved word in destructuring
 - Data classes destructure in alphabetical order of property names
 > `outcome` is `StageResult`'s second constructor parameter, so `component2()` returns it. Kotlin 2.5.0's name-based form, `(val kom, val sprint) = result`, matches by name instead.
 

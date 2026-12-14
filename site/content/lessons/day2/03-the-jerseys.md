@@ -516,8 +516,8 @@ $ ./gradlew -q test
 
 ```quiz
 ? Why does `generalClassification` keep only riders whose list of times has `afterStage` entries?
-- To remove riders whose times are `null`
 + Only riders who finished every stage are classified, and a rider who abandoned has fewer times
+- To remove riders whose times are `null`
 - `groupBy` creates duplicate entries that need to be removed
 > `mapNotNull` drops every result without a classified time, so a rider who abandoned on stage 4 has only three times after stage 6. Checking the size is how the README's "finished every stage" rule becomes code.
 

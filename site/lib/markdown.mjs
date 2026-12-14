@@ -204,9 +204,11 @@ function calloutsPlugin(md) {
       if (!m) continue;
       const kind = m[1].toUpperCase();
       inline.content = inline.content.slice(m[0].length);
-      if (!TITLED.has(kind)) inline.content = inline.content.replace(/^\n/, '');
       tokens[i].meta = { callout: kind };
-      if (TITLED.has(kind)) {
+      // Any text after the marker on its own line is a title: required for a challenge, optional elsewhere
+      // ("> [!NOTE] Noisy numbers"). GitHub's alert syntax keeps the marker alone, so this never eats body text.
+      if (!TITLED.has(kind) && inline.content.startsWith('\n')) inline.content = inline.content.slice(1);
+      else {
         // the rest of the first line is the title; the paragraph keeps any following lines
         const nl = inline.content.indexOf('\n');
         const title = (nl === -1 ? inline.content : inline.content.slice(0, nl)).trim();
@@ -253,7 +255,8 @@ function calloutsPlugin(md) {
     if (c === 'KEY') {
       return `<aside class="callout callout-key"><div class="callout-title">${icon}<span class="callout-label">${info.label}</span>${sub}</div><div class="callout-body">`;
     }
-    return `<aside class="callout callout-${info.cls}"><div class="callout-title">${icon}${info.label}</div><div class="callout-body">`;
+    const label = sub ? `<span class="callout-label">${info.label}</span>${sub}` : info.label;
+    return `<aside class="callout callout-${info.cls}"><div class="callout-title">${icon}${label}</div><div class="callout-body">`;
   };
   md.renderer.rules.blockquote_close = (tokens, idx, opts, env, self) => {
     const c = tokens[idx].meta && tokens[idx].meta.callout;

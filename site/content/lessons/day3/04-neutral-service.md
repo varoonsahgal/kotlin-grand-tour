@@ -133,8 +133,8 @@ e: file:///…/src/main/kotlin/dev/peloton/Probe.kt:7:37 Initializer type mismat
 
 ```quiz
 ? Why did `.filter { it.isFinish(stage.km) }` compile, when `parseLine` can return `null`?
-- Kotlin assumes every Java method returns a non-null value
 + `parseLine` returns a platform type, so Kotlin lets you choose, and doesn't check the call
+- Kotlin assumes every Java method returns a non-null value
 - The Kotlin compiler doesn't read Java code, so it can't know the return type
 > The compiler does read `TransponderLog.java`, but without annotations it can't tell whether `null` is possible. A platform type leaves that decision to you, and here the decision was wrong.
 ```
@@ -313,8 +313,8 @@ Now there's a one-argument and a two-argument version, each filling in the defau
 
 ```quiz
 ? With `@JvmOverloads`, which call can Java make?
-- `generalClassification(race, false)`, skipping `afterStage`
 + `generalClassification(race, 4)`, leaving `withBonuses` at its default
+- `generalClassification(race, false)`, skipping `afterStage`
 - Any combination, because Java gets one overload for each subset of parameters
 > `@JvmOverloads` drops default parameters from the end only: `(race)`, `(race, afterStage)` and the full `(race, afterStage, withBonuses)`. To skip a parameter in the middle, Java must pass every argument.
 ```
@@ -383,8 +383,8 @@ $ ./gradlew -q test
 
 ```quiz
 ? Why does Kotlin name the getter `getTime-o3Zzp0U()` instead of `getTime()`?
-- To stop Java code from reading the time at all
 + At run time the getter returns a plain `int`, and the mangled name keeps that signature from clashing with others and out of Java's reach
+- To stop Java code from reading the time at all
 - The JVM can't load a method that returns a value class
 > At run time `RaceTime` is an `int`. The hash makes the signature unique, and the `-`, which Java identifiers can't contain, keeps Java from bypassing the type. `@JvmExposeBoxed` adds a separate `getTime()` that returns a boxed `RaceTime`.
 ```

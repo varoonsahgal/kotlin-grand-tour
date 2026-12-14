@@ -96,8 +96,8 @@ val stages = kotlinIslandGrandTour.stages.also { println("📖 ${it.size} stages
 
 ```quiz
 ? You want to log how many stages the route book has, and keep the list in a variable. Which scope function fits?
-- `let`, because it gives you `it`
 + `also`, because it hands the list back unchanged after the side effect
+- `let`, because it gives you `it`
 - `run`, because it can read `size` without a prefix
 > You want the object back, so it's `apply` or `also`, and logging is a side effect, so it's `also`. `let` and `run` would return the block's result, here the `Unit` from `println`.
 ```
@@ -193,8 +193,8 @@ If you really do mean the outer builder, name it: `this@routeBook.stage(…)`.
 
 ```quiz
 ? Why does `@DslMarker` help in `routeBook { stage(6, MOUNTAIN) { … } }`?
-- It makes the builders' properties read-only after `build()`
 + Inside the stage block, it stops calls to the outer `RouteBookBuilder` through the implicit receiver
+- It makes the builders' properties read-only after `build()`
 - It lets the compiler check that stages are numbered in order
 > Without the marker, both builders are implicit receivers inside the inner block, so `stage(…)` there would silently add a stage to the outer route. The numbering rule is checked by `build()`, not by the marker.
 ```
@@ -208,8 +208,8 @@ If you really do mean the outer builder, name it: `this@routeBook.stage(…)`.
 
 ```quiz
 ? Which statement about extension functions is true?
-- They are added to the class at run time, so Java sees them as members
 + They compile to static methods that take the receiver as their first parameter
+- They are added to the class at run time, so Java sees them as members
 - They can override a member function with the same signature
 > `javap` shows `finishers` as a static method of `StageReportKt`. The class is untouched, and a member with the same signature always wins over an extension.
 
@@ -226,8 +226,8 @@ If you really do mean the outer builder, name it: `this@routeBook.stage(…)`.
 > `RouteBookBuilder(race).apply(build).build()`: `apply` gives the block the builder as its receiver and hands back the same builder, so `build()` can follow.
 
 ? Inside `buildList { … }`, what does `add("S at km 61.0")` add to?
-- A list you must declare before the block
 + The `MutableList` that `buildList` passes as the block's receiver
+- A list you must declare before the block
 - `System.out`
 > `buildList` creates a `MutableList`, runs your block with it as `this`, and returns it as a read-only `List`.
 ```

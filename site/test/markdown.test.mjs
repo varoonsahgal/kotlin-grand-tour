@@ -159,3 +159,12 @@ test('menu paths become breadcrumbs, with Settings adapted per OS', () => {
   assert.match(html, /class="menu os-win"><span class="menu-item">File<\/span>/);
   assert.match(html, /<span class="menu-item">Inspections<\/span>/);
 });
+
+test('a plain callout can carry a title on its marker line', () => {
+  const { html } = render('> [!NOTE] Noisy numbers\n> Run it twice.');
+  assert.match(html, /<span class="callout-label">[^<]+<\/span><span class="callout-sub">Noisy numbers<\/span>/);
+  assert.match(html, /<div class="callout-body"><p>Run it twice\.<\/p>/);
+  const plain = render('> [!NOTE]\n> Run it twice.').html;
+  assert.doesNotMatch(plain, /callout-sub/);
+  assert.match(plain, /<div class="callout-body"><p>Run it twice\.<\/p>/);
+});

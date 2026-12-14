@@ -94,8 +94,8 @@ In Java you'd write `supplyAsync` and `allOf(...).join()`. The difference is wha
 
 ```quiz
 ? A colleague writes `feeds.map { feed -> async { feed.timeCheck(stage, km) }.await() }`. How long does it take with the motorbike (300 ms), helicopter (500 ms) and radio (200 ms)?
-- About 500 ms, the same as `awaitAll`
 + About 1,000 ms, because each `await()` waits before the next `async` starts
+- About 500 ms, the same as `awaitAll`
 - About 200 ms, because the fastest answer wins
 > Calling `await()` inside `map` waits for each feed before the next one is even asked, so the feeds run in turn. Start every `async` first, then call `awaitAll()`.
 ```

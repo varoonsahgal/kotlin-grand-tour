@@ -68,8 +68,8 @@ $ ./gradlew -q test
 
 ```quiz
 ? Why is `require` a better fit than `check` in `parseTime`?
-- `require` is faster because its message is lazy
 + The problem is the argument the caller passed, and `require` says so with an `IllegalArgumentException`
+- `require` is faster because its message is lazy
 - `check` can only be used inside classes
 > Use `require` for bad arguments and `check` for bad state. Both have lazy messages; the difference is which exception they throw, and so whose mistake it reports.
 ```
@@ -189,8 +189,8 @@ e: file:///…/src/test/kotlin/dev/peloton/CheckedTest.kt:27:37 Initializer type
 
 ```quiz
 ? `Checked.Invalid` extends `Checked<Nothing>`. Why not `Checked<Any>`?
-- `Nothing` uses less memory than `Any`
 + `Nothing` is a subtype of every type, so with `out T` an `Invalid` fits any `Checked<T>`; `Checked<Any>` would fit only `Checked<Any>`
+- `Nothing` uses less memory than `Any`
 - `Any` can't be used as a type argument of a sealed interface
 > With `out T`, `Checked<A>` is a subtype of `Checked<B>` whenever `A` is a subtype of `B`. Only `Nothing` is a subtype of everything, so only `Checked<Nothing>` can stand in for every result type.
 ```
@@ -368,8 +368,8 @@ Exception in thread "main" java.io.FileNotFoundException: data/inbox/nope.csv (N
 
 ```quiz
 ? A new `RaceTime.parse` caller only needs to know whether a text field holds a valid time, and then moves on. Which style fits?
-- A sealed result with one subclass per kind of bad time
 + `RaceTime.parseOrNull`, because "not a time" needs no explanation here
+- A sealed result with one subclass per kind of bad time
 - Let `parse` throw and catch the exception at the caller
 > When the only question is "is there an answer?", `null` says it with the least ceremony, and the compiler makes the caller handle it. A sealed result earns its place when the caller needs the reasons.
 ```
@@ -501,8 +501,8 @@ Exception in thread "main" java.io.FileNotFoundException: data/inbox/nope.csv (N
 
 ```quiz
 ? `parseTime("4:61:05")` used to return 18,065. What does it do after this stage?
-- It returns `null`
 + It throws `IllegalArgumentException`, because `require` rejects 61 minutes
+- It returns `null`
 - It returns a `Checked.Invalid` with a `BadTime` problem
 > `parseTime` still throws on bad input; that's its contract. Callers who want "no time" instead of an exception use `RaceTime.parseOrNull`, and the jury sees `BadTime` through `checkLine`.
 

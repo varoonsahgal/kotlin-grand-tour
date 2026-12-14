@@ -73,8 +73,8 @@ public final class dev.peloton.StageReportKt {
 
 ```quiz
 ? The press office's Java code needs the finishers of stage 4. How does it call `finishers`?
-- `results.finishers()`, the same as Kotlin
 + `StageReportKt.finishers(results)`
+- `results.finishers()`, the same as Kotlin
 - It can't: extension functions exist only in Kotlin
 > An extension is compiled to a static method of the file's class, with the receiver as its first parameter. Java calls `StageReportKt.finishers(results)` like any other static method.
 ```
@@ -230,8 +230,8 @@ Nothing uses the builders yet, so `./gradlew -q test` still prints `✅ 40 tests
 ```quiz
 ? In `stage(4, MOUNTAIN) { km = 151.2 }`, what does `km = 151.2` set?
 - A local variable called `km` inside the lambda
-+ The `km` property of the `StageBuilder` that `stage` just created
 - The `km` property of the finished `Stage`
++ The `km` property of the `StageBuilder` that `stage` just created
 > The lambda's type is `StageBuilder.() -> Unit`, and `stage` runs it with `apply` on a new `StageBuilder`. So `km` means `this.km` on that builder; the `Stage` is made later, by `build()`.
 ```
 
@@ -310,8 +310,8 @@ Caused by: java.lang.IllegalStateException: Stage 2 is 182.5 km long, but has po
 
 ```quiz
 ? `kotlinIslandGrandTour` is a top-level `val`. When do the builder checks run?
-- At compile time, because the route is written in Kotlin
 + The first time Peloton uses `kotlinIslandGrandTour`, when the JVM initializes the class for that file
+- At compile time, because the route is written in Kotlin
 - Only when a test calls `routeBook`
 > A top-level `val` is set up when its file's class is initialized. That's why the failure arrives wrapped in an `ExceptionInInitializerError` with the real `IllegalStateException` under "Caused by".
 ```
