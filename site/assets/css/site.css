@@ -1055,6 +1055,7 @@ a { color: var(--yellow-2); }
 .quiz-letter { border-radius: 50%; width: 28px; height: 28px; background: var(--night); color: #fff; border: 3px solid var(--yellow); font-family: var(--font-display); }
 .quiz-opt code { background: #f1ecff !important; color: #5326c9 !important; }
 .quiz-quick { border-top-color: var(--green); }
+.quiz-quick .quiz-prompt::before { content: none; }
 
 /* the solution diff (photo finish) */
 .recipe { background: var(--night); }
